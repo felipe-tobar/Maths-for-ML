@@ -839,3 +839,57 @@ The posterior predictive is generally different from the \emph{plug-in} predicti
     \caption{Bayesian versus frequentist inference of a Gaussian distribution mean.}
     \label{fig:bayesian_plugin} 
 \end{figure}
+
+\clearpage
+\subsection{Solved exercises}
+
+Try each problem before reading its worked solution.
+
+\begin{exercise}[A Bernoulli likelihood and reparametrisation]
+Consider a type of test that can fail or succeed. For a run of five of these tests, three succeeded. Write the log-likelihood for the success probability $p$ and find its MLE. Use equivariance to estimate the probability of two successes in two new independent trials.
+\end{exercise}
+
+\paragraph{Solution.}
+The first step is to realise that the random variable denoting de success/failure of an experiment, has a Bernoulli distribution with parameter $p$. The likelihood of the observed sequence is $\ell(p)=3\log p+2\log(1-p)$. Setting $\ell'(p)=3/p-2/(1-p)$ to zero gives $\hat p=3/5$. The log-likelihood is strictly concave on $(0,1)$ and tends to $-\infty$ at both endpoints. Independence gives $q=g(p)=p^2$ for the probability of two successes in two new trials. By equivariance, the MLE of $q$ is
+\[
+    \hat q=g(\hat p)=\left(\frac35\right)^2=\frac9{25}.
+\]
+
+\begin{exercise}[A maximum at the edge of the support]
+Let $X_1,\ldots,X_n$ be independent draws from a uniform distribution on $[0,\theta]$, with $\theta>0$. Find the MLE of $\theta$. Is it consistent?
+\end{exercise}
+
+\paragraph{Solution.}
+Write $M=\max_i X_i$. The likelihood is $\theta^{-n}$ for $\theta\ge M$ and zero for $\theta<M$. Since $\theta^{-n}$ decreases with $\theta$, the MLE is $M$ almost surely. For $0<\varepsilon<\theta$, independence gives
+\[
+    \Pb(|M-\theta|>\varepsilon)=\Pb(M<\theta-\varepsilon)
+    =\left(\frac{\theta-\varepsilon}{\theta}\right)^n\longrightarrow 0.
+\]
+For $\varepsilon\ge\theta$ the probability is zero, so $M$ converges in probability to $\theta$.
+
+\begin{exercise}[Estimating Gaussian mean and variance]
+The values $1,2,3$ are independent observations from $\cN(\mu,\sigma^2)$, with both parameters unknown. Find the MLEs of $\mu$ and $\sigma^2$.
+\end{exercise}
+
+\paragraph{Solution.}
+Up to an additive constant, the log-likelihood is
+\[
+    \ell(\mu,\sigma^2)=-\frac32\log\sigma^2
+    -\frac{(1-\mu)^2+(2-\mu)^2+(3-\mu)^2}{2\sigma^2}.
+\]
+For each $\sigma^2>0$, the sum of squares is minimised at the sample mean $\hat\mu=2$. With $v=\sigma^2$ and $\mu=2$, the derivative of the resulting log-likelihood is $-3/(2v)+1/v^2$. It changes sign from positive to negative at $\hat v=2/3$.
+
+\begin{exercise}[Maximum likelihood in Gaussian regression]
+For fixed inputs $x_i$, suppose $Y_i=\beta x_i+\epsilon_i$ with independent $\epsilon_i\sim\cN(0,1)$. Find the MLE of $\beta$ for the observations $(x_i,y_i)=(1,2),(2,1)$. Give the fitted mean at $x=3$.
+\end{exercise}
+
+\paragraph{Solution.}
+Maximising the Gaussian log-likelihood is equivalent to minimising the sum of squared residuals $(2-\beta)^2+(1-2\beta)^2$. Its derivative is $10\beta-8$, so the strictly convex quadratic is minimised at $\hat\beta=4/5$. The fitted mean at $x=3$ is $3\hat\beta=12/5$.
+
+\begin{exercise}[A MAP estimate for a Bernoulli model]
+In four independent Bernoulli trials, three are successes. Put a $\mathrm{Beta}(2,2)$ prior on the success probability $p$, with density proportional to $p(1-p)$. Find the MAP estimate and compare it with the MLE.
+\end{exercise}
+
+\paragraph{Solution.}
+Multiplying the likelihood $p^3(1-p)$ by the prior gives a posterior density proportional to $p^4(1-p)^2$. The log posterior has derivative $4/p-2/(1-p)$ and is strictly concave on $(0,1)$, so its maximum is at $\hat p_{\mathrm{MAP}}=2/3$. The MLE is $3/4$. The prior moves the estimate towards $1/2$.
+

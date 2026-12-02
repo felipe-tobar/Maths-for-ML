@@ -712,19 +712,64 @@ z \sim p(z), \qquad x \sim p(x \mid z).
 	\textbf{The extension to arbitrary $K>2$ is left as an exercise.} Notice that in this case, the component index $Z$ is given by a Categorical distribution with parameters $\pi_k \ge 0$, with $\sum_{k=1}^K \pi_k = 1$.
 \end{example}
 
+\clearpage
+\subsection{Solved exercises}
 
+Try each problem before reading its worked solution.
 
+\begin{exercise}[An event and its indicator]
+Roll a fair six-sided die. Write the event $A$ that the outcome exceeds $4$ as a set. Define the indicator random variable $X$ of $A$ and give its probability mass function.
+\end{exercise}
 
+\paragraph{Solution.}
+The sample space is $\{1,2,3,4,5,6\}$ and $A=\{5,6\}$. The random variable $X$ maps each outcome in $A$ to $1$ and every other outcome to $0$. Its probability masses are $\Pb(X=1)=2/6=1/3$ and $\Pb(X=0)=2/3$.
 
+\begin{exercise}[The product and sum rules]
+A factory makes one third of its items on line $A$ and the rest on line $B$. The defect rates are $1/10$ on line $A$ and $1/20$ on line $B$. For a randomly chosen item, find the probability that it comes from line $A$ and is defective. Then find the overall probability of a defect.
+\end{exercise}
 
+\paragraph{Solution.}
+Let $D$ be the event that the item is defective. The product rule gives $\Pb(A\cap D)=\Pb(A)\Pb(D\mid A)=1/30$. Summing the joint probabilities over the two lines gives
+\[
+    \Pb(D)=\Pb(A\cap D)+\Pb(B\cap D)=\frac1{30}+\frac23\cdot\frac1{20}=\frac1{15}.
+\]
 
+\begin{exercise}[Bayes' rule]
+One quarter of messages are spam. A filter flags three quarters of spam messages and one quarter of other messages. If a message is flagged, what is the probability that it is spam?
+\end{exercise}
 
+\paragraph{Solution.}
+Let $S$ be the event that the message is spam and $F$ the event that it is flagged. The denominator in Bayes' rule sums the probabilities of a flag from the two groups:
+\[
+    \Pb(S\mid F)
+    =\frac{\Pb(F\mid S)\Pb(S)}{\Pb(F)}
+    =\frac{(3/4)(1/4)}{(3/4)(1/4)+(1/4)(3/4)}
+    =\frac12.
+\]
 
+\begin{exercise}[Gaussian marginals and covariance]
+Let $\mathbf{X}=(X_1,X_2)^\top$ be Gaussian with mean $(1,-2)^\top$ and covariance matrix
+\[
+    \Sigma=\begin{pmatrix}4&2\\2&9\end{pmatrix}.
+\]
+Give the marginal distribution of each component and compute their correlation.
+\end{exercise}
 
+\paragraph{Solution.}
+Selecting a component is a linear transformation, so each marginal is Gaussian. The means come from the mean vector and the variances from the diagonal of $\Sigma$. Thus $X_1\sim\cN(1,4)$ and $X_2\sim\cN(-2,9)$. The off-diagonal entry gives covariance $2$, so the correlation is $2/(\sqrt{4}\sqrt{9})=1/3$.
 
+\begin{exercise}[A linear combination of Gaussian variables]
+Let $(X_1,X_2)^\top$ be jointly Gaussian with zero mean and covariance matrix
+\[
+    \Sigma=\begin{pmatrix}2&1\\1&3\end{pmatrix}.
+\]
+Find the distribution of $Y=2X_1-X_2+1$.
+\end{exercise}
 
-
-
-
-
-
+\paragraph{Solution.}
+An affine transformation of a Gaussian vector is Gaussian. The mean of $Y$ is $1$, and its variance is
+\[
+    \begin{pmatrix}2&-1\end{pmatrix}\Sigma\begin{pmatrix}2\\-1\end{pmatrix}
+    =4\cdot 2+3-4\cdot 1=7.
+\]
+Hence $Y\sim\cN(1,7)$.
