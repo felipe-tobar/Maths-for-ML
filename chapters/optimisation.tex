@@ -999,21 +999,19 @@ W^{(k)} \gets (1-\beta)W^{(k)} - \lambda \frac{\partial J}{\partial W^{(k)}}, \q
 \clearpage
 \subsection{Solved exercises}
 
-Try each problem before reading its worked solution.
-
 \begin{exercise}[Stationary points and curvature]
 Find and classify every stationary point of $f(x,y)=x^4-2x^2+y^2$. Which points are global minimisers?
 \end{exercise}
 
 \paragraph{Solution.}
-The gradient is $(4x(x^2-1),2y)^\top$, so the stationary points are $(0,0)$ and $(\pm1,0)$. The Hessian is $\operatorname{diag}(12x^2-4,2)$. Its eigenvalues at the origin are $-4$ and $2$, so the origin is a saddle. At $(\pm1,0)$ they are $8$ and $2$, so both points are strict local minima. Since
+The gradient is $(4x(x^2-1),2y)^\top$, so the stationary points are $(0,0)$ and $(\pm1,0)$. The Hessian is $\operatorname{diag}(12x^2-4,2)$. Its eigenvalues at the origin are $-4$ and $2$, so the origin is a saddle point. At $(\pm1,0)$ the eigenvalues are $8$ and $2$, so both points are strict local minima. Since
 \[
     f(x,y)=(x^2-1)^2+y^2-1\ge -1,
 \]
 both are also global minimisers.
 
 \begin{exercise}[A stable learning rate]
-Use the loss $J(\theta)=(\theta-3)^2$ from Example~\ref{ex:parabola_lr}. Start at $\theta_0=5$ and define the error $e_t=\theta_t-3$. Derive a recurrence expressing $e_{t+1}$ in terms of $e_t$, and use it to find the positive learning rates for which $e_t\to0$. What happens at the upper endpoint?
+Use the loss $J(\theta)=(\theta-3)^2$ from Example~\ref{ex:parabola_lr}. Start at $\theta_0=5$ and define the error $e_t=\theta_t-3$. Derive a recurrence expressing $e_{t+1}$ in terms of $e_t$, and use it to find the positive learning rates for which $e_t\to0$. What happens if you choose the maximum value for the learning rate within the range you found?
 \end{exercise}
 
 \paragraph{Solution.}
@@ -1031,7 +1029,7 @@ For $f(x)=\tfrac14x^4+\tfrac12x^2$, start at $x_0=1$. Compute one vanilla gradie
 Since $f'(1)=2$ and $f''(1)=4$, gradient descent gives $1-0.1(2)=0.8$ and Newton gives $1-2/4=0.5$. Here $f$ is increasing for $x>0$, so $f(0.5)<f(0.8)$, meaning that Newton is more effective after a single step. 
 
 \begin{exercise}[Mini-batch size and gradient noise]
-The dataset contains four values, $a_1=-3$, $a_2=-1$, $a_3=1$ and $a_4=3$. The loss for example $i$ is $\ell_i(\theta)=\tfrac12(\theta-a_i)^2$, and $L(\theta)$ is the average of the four losses.
+Consider a dataset containing four observations, $a_1=-3$, $a_2=-1$, $a_3=1$ and $a_4=3$, and a per-sample loss given by $\ell_i(\theta)=\tfrac12(\theta-a_i)^2$ for the $i$-th sample. Also, denote $L(\theta)$ the average of the four losses.
 \begin{enumerate}
     \item Compute $L'(\theta)$ and find the minimiser $\theta^\star$.
     \item At $\theta^\star$, compute the variance of the batch gradient for batch sizes 1 and 2. Choose each batch uniformly without replacement and average the gradients of the examples in it.

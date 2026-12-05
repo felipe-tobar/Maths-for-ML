@@ -734,8 +734,20 @@ Let $D$ be the event that the item is defective. The product rule gives $\Pb(A\c
     \Pb(D)=\Pb(A\cap D)+\Pb(B\cap D)=\frac1{30}+\frac23\cdot\frac1{20}=\frac1{15}.
 \]
 
+\begin{exercise}[Successes in repeated experiments]
+A test passes with probability $\alpha$ on each independent experiment. What is the probability that it passes at least once in three experiments? What is the probability that it passes exactly once? Generalise both answers to an arbitrary number $n$ of experiments.
+\end{exercise}
+
+\paragraph{Solution.}
+The complement of at least one pass is that all experiments fail. By independence, the probability of three failures is $(1-\alpha)^3$, so the probability of at least one pass is $1-(1-\alpha)^3$. For $n$ experiments, the same argument gives $1-(1-\alpha)^n$.
+
+Each sequence with exactly one pass and two failures has probability $\alpha(1-\alpha)^2$. There are three possible positions for the pass, so the probability is $3\alpha(1-\alpha)^2$. For $n$ experiments, there are $n$ possible positions for the pass, giving
+\[
+    n\alpha(1-\alpha)^{n-1}.
+\]
+
 \begin{exercise}[Bayes' rule]
-One quarter of messages are spam. A filter flags three quarters of spam messages and one quarter of other messages. If a message is flagged, what is the probability that it is spam?
+Consider a mailbox where one quarter of messages are spam. A filter flags three quarters of spam messages and one quarter of non-spam messages. If a message is flagged, what is the probability that it is spam?
 \end{exercise}
 
 \paragraph{Solution.}
